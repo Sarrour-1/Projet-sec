@@ -1,0 +1,2 @@
+# Requirements for Moonelle Bot Scraper (Python)
+selenium>=4.0.0

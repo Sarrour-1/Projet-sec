@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Moonelle</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="auth-body">
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <span class="moon-icon">🌙</span>
+                <h1>Moonelle</h1>
+                <p>Là où la peau rencontre la lune</p>
+            </div>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <span class="feature-icon">🌿</span>
+                    <p>Produits 100% Naturels</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✨</span>
+                    <p>Soins de Qualité Premium</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🌊</span>
+                    <p>Inspiration de la Nature</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-right">
+            <!-- Login Form -->
+            <div class="auth-form-container" id="loginForm">
+                <h2>Connexion</h2>
+                <p class="auth-subtitle">Bienvenue! Connectez-vous à votre compte</p>
+                
+                <form id="loginFormSubmit" onsubmit="return handleLoginSubmit(event)">
+                    <!-- Honeypot - invisible field to catch bots -->
+                    <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off">
+                    
+                    <div class="form-group">
+                        <label for="login_email">Email</label>
+                        <input type="email" id="login_email" name="email" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login_password">Mot de passe</label>
+                        <input type="password" id="login_password" name="password" required placeholder="••••••••">
+                    </div>
+                    
+                    <!-- CAPTCHA Challenge -->
+                    <div class="form-group captcha-group">
+                        <label for="captcha_answer">Vérification Humaine</label>
+                        <div class="captcha-challenge">
+                            <span id="captcha_question">Combien font 3 + 5 ?</span>
+                            <input type="number" id="captcha_answer" name="captcha" required placeholder="Votre réponse" autocomplete="off">
+                        </div>
+                    </div>
+                    
+                    <!-- Security Warnings (Hidden by default) -->
+                    <div id="security_warnings" class="security-warnings hidden"></div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Se souvenir de moi</span>
+                        </label>
+                        <a href="#" class="forgot-link">Mot de passe oublié?</a>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn">Se connecter</button>
+                    
+                    <div class="auth-divider">
+                        <span>ou</span>
+                    </div>
+                    
+                    <p class="auth-switch">
+                        Pas encore de compte? 
+                        <a href="signup.html">Créer un compte</a>
+                    </p>
+                </form>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-form-container hidden" id="signupForm">
+                <h2>Créer un compte</h2>
+                <p class="auth-subtitle">Rejoignez Moonelle aujourd'hui</p>
+                
+                <form id="signupFormSubmit" onsubmit="return handleSignupSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup_firstname">Prénom</label>
+                            <input type="text" id="signup_firstname" name="firstname" required placeholder="Prénom">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup_lastname">Nom</label>
+                            <input type="text" id="signup_lastname" name="lastname" required placeholder="Nom">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup_email">Email</label>
+                        <input type="email" id="signup_email" name="email" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup_phone">Téléphone</label>
+                        <input type="tel" id="signup_phone" name="phone" required placeholder="+216 XX XXX XXX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup_address">Adresse</label>
+                        <input type="text" id="signup_address" name="address" required placeholder="Votre adresse">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup_password">Mot de passe</label>
+                        <input type="password" id="signup_password" name="password" required placeholder="••••••••" minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup_confirm_password">Confirmer le mot de passe</label>
+                        <input type="password" id="signup_confirm_password" name="confirm_password" required placeholder="••••••••" minlength="6">
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>J'accepte les <a href="#">conditions d'utilisation</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn">Créer mon compte</button>
+                    
+                    <div class="auth-divider">
+                        <span>ou</span>
+                    </div>
+                    
+                    <p class="auth-switch">
+                        Vous avez déjà un compte? 
+                        <a href="#" onclick="switchToLogin(); return false;">Se connecter</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Wave Animation -->
+    <div class="auth-waves">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </div>
+    
+    <!-- Bot Detection System -->
+    <script src="../assets/js/bot-detector.js"></script>
+    <!-- Visual Security Warnings -->
+    <script src="../assets/js/visual-security.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

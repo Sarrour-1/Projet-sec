@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Produit - Moonelle</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="moon-icon">🌙</span>
+                <span class="logo-text">Moonelle</span>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="home.html" class="nav-link">Accueil</a></li>
+                <li><a href="products.html" class="nav-link active">Produits</a></li>
+                <li><a href="about.html" class="nav-link">À Propos</a></li>
+                <li><a href="#" class="nav-link" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+                <li><a href="#" class="nav-link user-profile" id="userProfile"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <!-- Back Button -->
+            <a href="products.html" class="back-btn">
+                <span>←</span> Retour aux produits
+            </a>
+
+            <!-- Product Detail Content -->
+            <div class="product-detail-container">
+                <!-- Product Image -->
+                <div class="product-image-container">
+                    <div class="product-main-image">
+                        <img id="productImage" src="" alt="Product Image">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-container">
+                    <div class="product-category" id="productCategory">Catégorie</div>
+                    <h1 class="product-title" id="productTitle">Nom du Produit</h1>
+                    
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text" id="productRating">(4.8/5 - 124 avis)</span>
+                    </div>
+
+                    <div class="product-price-container">
+                        <span class="product-price" id="productPrice">0.00 DT</span>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="productDescription">Description du produit...</p>
+                    </div>
+
+                    <div class="product-benefits">
+                        <h3>Bienfaits</h3>
+                        <ul id="productBenefits">
+                            <li>Bienfait 1</li>
+                            <li>Bienfait 2</li>
+                            <li>Bienfait 3</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-ingredients">
+                        <h3>Ingrédients Principaux</h3>
+                        <div class="ingredients-tags" id="productIngredients">
+                            <span class="ingredient-tag">Ingrédient 1</span>
+                            <span class="ingredient-tag">Ingrédient 2</span>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="quantity-selector-container">
+                        <label for="quantity">Quantité:</label>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" id="decreaseQty">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                            <button class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                        <span class="stock-info" id="stockInfo">En stock</span>
+                    </div>
+
+                    <!-- Add to Cart Button -->
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            <span class="cart-icon">🛒</span>
+                            Ajouter au Panier
+                        </button>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="add-to-cart-message hidden" id="addToCartMessage">
+                        ✅ Produit ajouté au panier avec succès!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products-section">
+                <h2>Produits Similaires</h2>
+                <div class="products-grid" id="relatedProducts"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Moonelle</h3>
+                    <p>Là où la peau rencontre la lune</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="home.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: contact@moonelle.tn</p>
+                    <p>Tél: +216 XX XXX XXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Moonelle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal hidden" id="cartModal">
+        <div class="modal-content cart-modal">
+            <span class="close-modal" id="closeCartModal">&times;</span>
+            <h2>Votre Panier</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">0.00</span> DT</h3>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Commander</button>
+        </div>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/product-detail.js"></script>
+    <!-- Bot Detection System -->
+    <script src="../assets/js/bot-detector.js"></script>
+</body>
+</html>

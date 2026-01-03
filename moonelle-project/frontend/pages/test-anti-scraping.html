@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests Anti-Scraping - Moonelle</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <style>
+        .test-page {
+            padding: 120px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .test-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-light);
+        }
+        
+        .test-button {
+            padding: 15px 30px;
+            margin: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .test-button.danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .test-result {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .score-display .score-number {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        
+        .score-display .score-label {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid var(--secondary-light);
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .metric-label {
+            color: var(--ocean);
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="moon-icon">🌙</span>
+                <span class="logo-text">Moonelle Tests</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Accueil</a></li>
+                <li><a href="test-anti-scraping.html" class="nav-link active">🧪 Tests</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="test-page">
+        <h1 style="text-align: center; color: var(--primary-dark); margin-bottom: 40px;">
+            🧪 Tests de Détection Anti-Scraping
+        </h1>
+        
+        <p style="text-align: center; color: var(--ocean); margin-bottom: 40px; font-size: 1.1rem;">
+            Cette page permet de tester et démontrer les différents mécanismes de détection de bots
+        </p>
+
+        <!-- Current Score Display -->
+        <div class="score-display" id="scoreDisplay">
+            <div class="score-number" id="currentScore">0</div>
+            <div class="score-label" id="scoreLabel">Score de Suspicion: NORMAL 🟢</div>
+        </div>
+
+        <!-- Current Metrics -->
+        <div class="test-section">
+            <h2>📊 Métriques Comportementales en Temps Réel</h2>
+            <div class="metrics-grid" id="metricsGrid">
+                <div class="metric-card">
+                    <div class="metric-value" id="mouseCount">0</div>
+                    <div class="metric-label">🖱️ Mouvements Souris</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="clickCount">0</div>
+                    <div class="metric-label">👆 Clics</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="scrollCount">0</div>
+                    <div class="metric-label">📜 Scrolls</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="keyCount">0</div>
+                    <div class="metric-label">⌨️ Frappes Clavier</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="timeOnPage">0s</div>
+                    <div class="metric-label">⏱️ Temps sur Page</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 1: Rapid Clicking -->
+        <div class="test-section">
+            <h2>Test 1: Détection de Clics Rapides</h2>
+            <p>Cliquez très rapidement sur ce bouton (comme un bot) pour augmenter le score de suspicion.</p>
+            <button class="test-button" onclick="rapidClickTest()">
+                Cliquer Rapidement
+            </button>
+            <div id="rapidClickResult" class="test-result" style="display: none;"></div>
+        </div>
+
+        <!-- Test 2: Form Filling Speed -->
+        <div class="test-section">
+            <h2>Test 2: Vitesse de Remplissage de Formulaire</h2>
+            <p>Remplissez et soumettez ce formulaire très rapidement (< 2s) pour déclencher une alerte.</p>
+            <form id="testForm" onsubmit="return testFormSubmit(event)">
+                <input type="text" placeholder="Nom" required style="margin: 10px; padding: 10px;">
+                <input type="email" placeholder="Email" required style="margin: 10px; padding: 10px;">
+                <button type="submit" class="test-button">Soumettre Rapidement</button>
+            </form>
+            <div id="formTestResult" class="test-result" style="display: none;"></div>
+        </div>
+
+    
+
+    
+
+        <!-- Test 5: No Mouse Movement -->
+        <div class="test-section">
+            <h2>Test 5: Absence de Mouvement de Souris</h2>
+            <p>Restez immobile (ne bougez pas la souris) pendant 10 secondes pour déclencher une alerte.</p>
+            <button class="test-button" onclick="startNoMouseTest()">
+                Démarrer Test (10s)
+            </button>
+            <div id="noMouseResult" class="test-result" style="display: none;"></div>
+        </div>
+
+        <!-- Test 6: Show CAPTCHA -->
+        <div class="test-section">
+            <h2>Test 6: Challenge CAPTCHA</h2>
+            <p>Déclenchez manuellement un CAPTCHA pour tester le système de vérification.</p>
+            <button class="test-button" onclick="showTestCaptcha()">
+                Afficher CAPTCHA
+            </button>
+        </div>
+
+    
+
+        <!-- Test 8: Reset Score -->
+        <div class="test-section">
+            <h2>🔄 Réinitialiser</h2>
+            <button class="test-button" onclick="resetScore()">
+                Réinitialiser le Score
+            </button>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="test-section">
+            <h2>📋 Journal d'Activité</h2>
+            <div id="activityLog" style="max-height: 300px; overflow-y: auto; background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                <p style="color: var(--ocean);">Les activités suspectes apparaîtront ici...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/bot-detector.js"></script>
+    <script src="../assets/js/test-anti-scraping.js"></script>
+</body>
+</html>

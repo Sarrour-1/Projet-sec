@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produits - Moonelle</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="moon-icon">🌙</span>
+                <span class="logo-text">Moonelle</span>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="home.html" class="nav-link">Accueil</a></li>
+                <li><a href="products.html" class="nav-link active">Produits</a></li>
+                <li><a href="about.html" class="nav-link">À Propos</a></li>
+                <li><a href="#" class="nav-link" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+                <li><a href="#" class="nav-link user-profile" id="userProfile"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nos Produits</h1>
+            <p>Découvrez notre collection complète de soins naturels</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="cleansers">Nettoyants</button>
+                <button class="filter-btn" data-filter="serums">Sérums</button>
+                <button class="filter-btn" data-filter="moisturizers">Hydratants</button>
+                <button class="filter-btn" data-filter="masks">Masques</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="allProducts"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Moonelle</h3>
+                    <p>Là où la peau rencontre la lune</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="home.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7f1c10110b1e1c0b3f121010111a13131a510b11">[email&#160;protected]</a></p>
+                    <p>Tél: +216 XX XXX XXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Moonelle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal hidden" id="cartModal">
+        <div class="modal-content cart-modal">
+            <span class="close-modal" id="closeCartModal">&times;</span>
+            <h2>Votre Panier</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">0.00</span> DT</h3>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Commander</button>
+        </div>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+    <!-- Bot Detection System -->
+    <script src="../assets/js/bot-detector.js"></script>
+</body>
+</html>

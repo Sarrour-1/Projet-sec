@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - Moonelle</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="moon-icon">🌙</span>
+                <span class="logo-text">Moonelle</span>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="home.html" class="nav-link">Accueil</a></li>
+                <li><a href="products.html" class="nav-link">Produits</a></li>
+                <li><a href="about.html" class="nav-link active">À Propos</a></li>
+                <li><a href="#" class="nav-link" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+                <li><a href="#" class="nav-link user-profile" id="userProfile"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>À Propos de Moonelle</h1>
+            <p>Notre histoire et nos valeurs</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Notre Histoire</h2>
+                    <p>Moonelle est née d'une passion pour la beauté naturelle et le pouvoir de la nuit. Inspirés par les cycles lunaires et leur influence sur la nature, nous avons créé une gamme de soins qui accompagne votre peau dans son processus naturel de régénération nocturne.</p>
+                    <p>Chaque produit est formulé avec des ingrédients naturels soigneusement sélectionnés, pour offrir à votre peau les nutriments essentiels dont elle a besoin.</p>
+                </div>
+                
+                <div class="about-image">
+                    <div class="moon-illustration">🌙</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Nos Valeurs</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌿</div>
+                    <h3>Naturel</h3>
+                    <p>Nous utilisons exclusivement des ingrédients naturels et biologiques, sans produits chimiques agressifs.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🧪</div>
+                    <h3>Innovation</h3>
+                    <p>Nos formules combinent sagesse ancestrale et recherche scientifique moderne pour des résultats optimaux.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💙</div>
+                    <h3>Transparence</h3>
+                    <p>Nous croyons en une transparence totale sur nos ingrédients et nos processus de fabrication.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h3>Durabilité</h3>
+                    <p>Notre engagement envers l'environnement se reflète dans nos emballages recyclables et nos pratiques éco-responsables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">Notre Processus</h2>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Sélection</h3>
+                    <p>Nous sélectionnons minutieusement les meilleurs ingrédients naturels du monde entier.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Formulation</h3>
+                    <p>Nos experts créent des formules uniques qui respectent l'équilibre naturel de votre peau.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Test</h3>
+                    <p>Chaque produit est rigoureusement testé pour garantir sécurité et efficacité.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Production</h3>
+                    <p>Fabrication artisanale en petites quantités pour préserver la qualité et la fraîcheur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7a1915140e1b190e3a171515141f16161f540e14">[email&#160;protected]</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📱 Téléphone</h3>
+                        <p>+216 XX XXX XXX</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📍 Adresse</h3>
+                        <p>Tunis, Tunisie</p>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Moonelle</h3>
+                    <p>Là où la peau rencontre la lune</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="home.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="60030f0e14010314200d0f0f0e050c0c054e140e">[email&#160;protected]</a></p>
+                    <p>Tél: +216 XX XXX XXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Moonelle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal hidden" id="cartModal">
+        <div class="modal-content cart-modal">
+            <span class="close-modal" id="closeCartModal">&times;</span>
+            <h2>Votre Panier</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+ 

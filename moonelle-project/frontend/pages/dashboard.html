@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Moonelle</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="moon-icon">🌙</span>
+                <span class="logo-text">Moonelle Admin</span>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="home.html" class="nav-link">Accueil</a></li>
+                <li><a href="products.html" class="nav-link">Produits</a></li>
+                <li><a href="about.html" class="nav-link">À Propos</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="security-dashboard.html" class="nav-link">🛡️ Sécurité</a></li>
+                <li><a href="test-anti-scraping.html" class="nav-link">🧪 Tests</a></li>
+                <li><a href="#" class="nav-link" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+                <li><a href="#" class="nav-link user-profile" id="userProfile"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1>Tableau de Bord Administrateur</h1>
+            <p>Gestion complète des produits et utilisateurs</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section class="dashboard-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Produits</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Utilisateurs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛍️</div>
+                    <div class="stat-info">
+                        <h3 id="totalOrders">0</h3>
+                        <p>Commandes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3 id="totalRevenue">0</h3>
+                        <p>Revenu (DT)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Tabs -->
+    <section class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab-btn active" onclick="switchDashboardTab('products')">
+                    📦 Gestion des Produits
+                </button>
+                <button class="dashboard-tab-btn" onclick="switchDashboardTab('users')">
+                    👥 Gestion des Utilisateurs
+                </button>
+                <button class="dashboard-tab-btn" onclick="switchDashboardTab('orders')">
+                    🛍️ Gestion des Commandes
+                </button>
+            </div>
+
+            <!-- Products Management Tab -->
+            <div class="dashboard-tab-content active" id="products-tab">
+                <div class="tab-header">
+                    <h2>Gestion des Produits</h2>
+                    <button class="btn-primary" onclick="openProductModal('create')">
+                        ➕ Ajouter un Produit
+                    </button>
+                </div>
+
+                <div class="search-filter">
+                    <input type="text" id="searchProducts" placeholder="Rechercher un produit..." onkeyup="filterProducts()">
+                    <select id="filterCategory" onchange="filterProducts()">
+                        <option value="">Toutes les catégories</option>
+                        <option value="cleansers">Nettoyants</option>
+                        <option value="serums">Sérums</option>
+                        <option value="moisturizers">Hydratants</option>
+                        <option value="masks">Masques</option>
+                    </select>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="data-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Nom</th>
+                                <th>Catégorie</th>
+                                <th>Prix (DT)</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Management Tab -->
+            <div class="dashboard-tab-content hidden" id="users-tab">
+                <div class="tab-header">
+                    <h2>Gestion des Utilisateurs</h2>
+                    <button class="btn-primary" onclick="openUserModal('create')">
+                        ➕ Ajouter un Utilisateur
+                    </button>
+                </div>
+
+                <div class="search-filter">
+                    <input type="text" id="searchUsers" placeholder="Rechercher un utilisateur..." onkeyup="filterUsers()">
+                </div>
+
+                <div class="data-table-container">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Prénom</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Adresse</th>
+                                <th>Date d'inscription</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Management Tab -->
+            <div class="dashboard-tab-content hidden" id="orders-tab">
+                <div class="tab-header">
+                    <h2>Gestion des Commandes</h2>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="data-table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Utilisateur</th>
+                                <th>Total (DT)</th>
+                                <th>Articles</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="modal hidden" id="productModal">
+        <div class="modal-content modal-large">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <h2 id="productModalTitle">Ajouter un Produit</h2>
+            
+            <form id="productForm" onsubmit="return handleProductSubmit(event)">
+                <input type="hidden" id="product_id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product_name">Nom du produit *</label>
+                        <input type="text" id="product_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product_category">Catégorie *</label>
+                        <select id="product_category" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="cleansers">Nettoyants</option>
+                            <option value="serums">Sérums</option>
+                            <option value="moisturizers">Hydratants</option>
+                            <option value="masks">Masques</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product_price">Prix (DT) *</label>
+                        <input type="number" id="product_price" step="0.01" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="product_description">Description *</label>
+                    <textarea id="product_description" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="product_image">URL de l'image *</label>
+                    <input type="url" id="product_image" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeProductModal()">Annuler</button>
+                    <button type="submit" class="btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal hidden" id="userModal">
+        <div class="modal-content modal-large">
+            <span class="close-modal" onclick="closeUserModal()">&times;</span>
+            <h2 id="userModalTitle">Ajouter un Utilisateur</h2>
+            
+            <form id="userForm" onsubmit="return handleUserSubmit(event)">
+                <input type="hidden" id="user_id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user_firstname">Prénom *</label>
+                        <input type="text" id="user_firstname" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user_lastname">Nom *</label>
+                        <input type="text" id="user_lastname" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user_email">Email *</label>
+                        <input type="email" id="user_email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user_phone">Téléphone *</label>
+                        <input type="tel" id="user_phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="user_address">Adresse *</label>
+                    <input type="text" id="user_address" required>
+                </div>
+
+                <div class="form-group" id="passwordGroup">
+                    <label for="user_password">Mot de passe *</label>
+                    <input type="password" id="user_password" minlength="6">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeUserModal()">Annuler</button>
+                    <button type="submit" class="btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal hidden" id="cartModal">
+        <div class="modal-content cart-modal">
+            <span class="close-modal" id="closeCartModal">&times;</span>
+            <h2>Votre Panier</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">0.00</span> DT</h3>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Commander</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Moonelle</h3>
+                    <p>Là où la peau rencontre la lune</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="home.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a2c1cdccd6c3c1d6e2cfcdcdccc7cecec78cd6cc">[email&#160;protected]</a></p>
+                    <p>Tél: +216 XX XXX XXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Moonelle. Tous droits réservés.</p>
+            </div>
+   
